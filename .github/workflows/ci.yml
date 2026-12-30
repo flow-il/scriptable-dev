@@ -17,10 +17,12 @@ jobs:
           test -f robots.txt
           test -f sitemap.xml
           test -f vercel.json
-          test -f accessibility@1.1.0.js
-          test -f bidex@1.2.0.js
-          test -f coordinator@1.1.0.js
+          test -f railway/accessibility@1.1.0.js
+          test -f railway/bidex@1.2.0.js
+          test -f railway/coordinator@1.1.0.js
+          test -f railway/server.js
+          test -f railway/package.json
           echo "All required files present"
       - name: Check no secrets in JS components
         run: |
-          ! grep -r "TELEGRAM_BOT_TOKEN\|DATABASE_URL\|ADMIN_SECRET" *.js || (echo "Secret found in component!" && exit 1)
+          ! grep -r "TELEGRAM_BOT_TOKEN\|DATABASE_URL\|ADMIN_SECRET" railway/*.js || (echo "Secret found in component!" && exit 1)
