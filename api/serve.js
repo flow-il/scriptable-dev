@@ -39,12 +39,12 @@ module.exports = (req, res) => {
 
     res.writeHead(200, {
       'Content-Type': 'application/javascript; charset=utf-8',
-      'Content-Encoding': 'identity',
       'Access-Control-Allow-Origin': '*',
       'X-Content-Type-Options': 'nosniff',
+      // no-transform: מונע מ-Vercel/פרוקסי לדחוס (Brotli) — אחרת ORB חוסם סקריפטים cross-origin.
       'Cache-Control': isLatest
-        ? 'public, max-age=0, must-revalidate'
-        : 'public, max-age=31536000, immutable',
+        ? 'public, max-age=0, must-revalidate, no-transform'
+        : 'public, max-age=31536000, immutable, no-transform',
     });
     res.end(content);
   } catch (err) {
