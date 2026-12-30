@@ -12,6 +12,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/([^/]+\\.js)", "destination": "/api/serve?file=$1" }
+    { "source": "/(.*\\.js)", "destination": "/api/serve?file=$1" }
   ]
 }
