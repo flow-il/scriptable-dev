@@ -1,0 +1,51 @@
+// Serves widget .js files WITHOUT Content-Disposition (to avoid ORB blocking
+// on cross-origin script loads). Portable Node.js req/res handler — no
+// Vercel-specific runtime dependency, easy to port to any provider.
+const data = require('./serve-data.json');
+
+// Maps `@latest` aliases to their pinned versions.
+// NOTE: keep in sync on every new release.
+const LATEST = {
+  'accessibility@latest.js': 'accessibility@1.1.0.js',
+  'bidex@latest.js': 'bidex@1.2.0.js',
+  'coordinator@latest.js': 'coordinator@1.1.0.js',
+  'navigate@latest.js': 'navigate@1.0.0.js',
+  'share@latest.js': 'share@1.0.0.js',
+  'whatsapp@latest.js': 'whatsapp@1.0.0.js',
+};
+
+module.exports = (req, res) => {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    const requested = url.searchParams.get('file');
+
+    if (!requested) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Missing file parameter');
+      return;
+    }
+
+    const isLatest = requested.endsWith('@latest.js');
+    const file = isLatest ? LATEST[requested] : requested;
+    const content = file ? data[file] : undefined;
+
+    if (content === undefined) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found');
+      return;
+    }
+
+    res.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': isLatest
+        ? 'public, max-age=0, must-revalidate'
+        : 'public, max-age=31536000, immutable',
+    });
+    res.end(content);
+  } catch (err) {
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Internal server error');
+  }
+};
