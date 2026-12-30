@@ -1526,17 +1526,27 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { classify
     if (!stored || stored.state !== state || stored.businessId !== businessId) return;
 
     const redirectUri = window.location.origin + window.location.pathname;
-    const res = await fetch(`${PLATFORM_URL}/api/guest-auth/connect/exchange`, {
+    const exchangeUrl = `${PLATFORM_URL}/api/guest-auth/connect/exchange`;
+    const res = await fetch(exchangeUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code, codeVerifier: stored.verifier, businessId, redirectUri }),
     });
-    if (!res.ok) { history.replaceState({}, '', redirectUri); return; }
+    if (!res.ok) {
+      // 🔬 דיאגנוסטיקה (30/12): החלפת ה-code נכשלה — שגיאה אמיתית ⇒ console.error.
+      console.error(`[bidex-widget] connect exchange failed: ${res.status} ${exchangeUrl}`);
+      history.replaceState({}, '', redirectUri);
+      return;
+    }
     const data = await res.json();
     if (data.accessToken) {
       accessToken = data.accessToken;
       localStorage.setItem(accessTokenKey(), accessToken);
       guestAuthed = true;
+      debugLog('[bidex-widget] connect: accessToken saved');
+    } else {
+      // 🔬 החלפה הצליחה אבל בלי טוקן בתשובה — אות אמיתי לבעיה.
+      console.error('[bidex-widget] connect exchange ok but no accessToken in response');
     }
     history.replaceState({}, '', redirectUri);
     // מיזוג השיחה המקומית (guestToken) עם הזהות המזוהה ✓
