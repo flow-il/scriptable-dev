@@ -1552,11 +1552,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { classify
     const page = scriptTag.dataset.page;
     if (page && window.location.pathname !== page) return;
 
-    const siteRes = await fetch(`${PLATFORM_URL}/api/sites/by-token/${widgetToken}`);
-    if (!siteRes.ok) return;
+    const byTokenUrl = `${PLATFORM_URL}/api/sites/by-token/${widgetToken}`;
+    const siteRes = await fetch(byTokenUrl);
+    if (!siteRes.ok) {
+      // 🔬 דיאגנוסטיקה (30/12): by-token הוא נקודת הכשל היחידה לפני רנדור #cp-toggle.
+      // בלי זה, כשל = timeout "עיוור" על #cp-toggle (אין רמז למה). שגיאה אמיתית ⇒ console.error.
+      console.error(`[bidex-widget] init aborted: by-token ${siteRes.status} ${byTokenUrl}`);
+      return;
+    }
     const business = await siteRes.json();
     // 🔒 debugLogs — דגל לוגים מהשרת (Railway env). prod=false · staging=true ⇒ לוגים רק בסטייג'ינג.
     setDebugEnabled(business.debugLogs);
+    debugLog('[bidex-widget] init: by-token ok', { id: business.id, name: business.name, isActive: business.isActive, features: business.features });
     businessId = business.id;
     if (business.appUrl) appUrl = business.appUrl;
     if (business.bizAppUrl) bizAppUrl = business.bizAppUrl;
@@ -1576,11 +1583,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { classify
 
     // עסק מושבת/חסום (isActive=false) ⇒ השירות מושהה: לא בונים ווידג'ט ולא פותחים שיחה.
     // השרת חוסם גם בצד שלו (POST /api/conversations ⇒ 403) — זו רק חסכון של מסך מיותר למבקר.
-    if (business.isActive === false) return;
+    if (business.isActive === false) { debugLog('[bidex-widget] init aborted: business.isActive=false'); return; }
 
     // features.chat === false ⇒ האתר הזה בלי צ'אט: לא בונים ווידג'ט ולא מתחברים ל-socket.
     // data-chat="off" ⇒ מדידה בלבד, בלי כפתור/חלון צ'אט.
-    if (features.chat === false || scriptTag.dataset.chat === 'off') return;
+    if (features.chat === false || scriptTag.dataset.chat === 'off') { debugLog('[bidex-widget] init aborted: chat off'); return; }
 
     // טען את ה-guestToken הספציפי ל-business הזה (לא גלובלי!)
     guestToken = readGuestToken();
@@ -1599,6 +1606,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { classify
     await handleConnectReturn();
 
     createWidget(business.name);
+    debugLog('[bidex-widget] init: createWidget rendered (#cp-toggle)');
     await loadScript(`${PLATFORM_URL}/socket.io/socket.io.js`);
 
     // resolve conversation + guestToken BEFORE connecting socket
@@ -1644,7 +1652,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { classify
     }, 60000);
   }
 
-  init();
+  // 🔬 דיאגנוסטיקה: כל exception ב-init (למשל fetch שנזרק על כשל-רשת) — ייראה בקונסול
+  // במקום rejection שקט שהיה משאיר את #cp-toggle "חסר" בלי רמז.
+  init().catch((e) => console.error('[bidex-widget] init exception', e && e.message ? e.message : String(e)));
 })();
 
 
