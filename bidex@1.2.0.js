@@ -180,7 +180,7 @@ function widgetTemplate(safeSiteName, siteDomain, guestAuthed) {
         <button id="cp-send">שלח</button>
       </div>
       <input id="cp-file-input" type="file" style="display:none" />
-      <a id="cp-version" href="https://bidex.co.il" target="_blank" rel="noopener">Bidex@1.1.0</a>
+      <a id="cp-version" href="https://bidex.co.il" target="_blank" rel="noopener">Bidex@1.2.0</a>
       <div id="cp-logout-confirm" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:60;align-items:center;justify-content:center;padding:20px;border-radius:16px">
         <div style="background:var(--cp-surface);border-radius:12px;padding:20px;max-width:280px;text-align:center;font-family:system-ui,sans-serif">
           <p style="font-size:15px;color:var(--cp-text);margin:0 0 8px;font-weight:600">יציאה מבידקס במחשב זה</p>
