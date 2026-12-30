@@ -1,6 +1,8 @@
-// Serves widget .js files WITHOUT Content-Disposition (to avoid ORB blocking
-// on cross-origin script loads). Portable Node.js req/res handler — no
-// Vercel-specific runtime dependency, easy to port to any provider.
+// Serves widget .js files for cross-origin <script> loads.
+// Root-cause of ORB blocking = Brotli compression (`content-encoding: br`) on
+// cross-origin scripts in recent Chromium — so we force `Content-Encoding:
+// identity` (uncompressed) to stop Vercel's edge from Brotli-compressing.
+// Portable Node.js req/res handler — no Vercel-specific runtime dependency.
 const data = require('./serve-data.json');
 
 // Maps `@latest` aliases to their pinned versions.
@@ -37,6 +39,7 @@ module.exports = (req, res) => {
 
     res.writeHead(200, {
       'Content-Type': 'application/javascript; charset=utf-8',
+      'Content-Encoding': 'identity',
       'Access-Control-Allow-Origin': '*',
       'X-Content-Type-Options': 'nosniff',
       'Cache-Control': isLatest
