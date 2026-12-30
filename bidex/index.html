@@ -118,11 +118,19 @@
 
     <section>
       <h2>התקנה</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:8px">מוצמד (מומלץ לפרודקשן) — לא משתנה לעולם:</p>
       <div class="code-wrap">
-        <pre id="code-install">&lt;script src="https://scriptable.dev/bidex@latest.js"
+        <pre id="code-install">&lt;script src="https://scriptable.dev/bidex@1.2.0.js"
         data-token="YOUR_TOKEN"
         async&gt;&lt;/script&gt;</pre>
         <button class="copy-btn" onclick="copy('code-install', this)">העתק</button>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin:16px 0 8px">או @latest (עדכון אוטומטי) — תמיד הגרסה הכי חדשה:</p>
+      <div class="code-wrap">
+        <pre id="code-install-latest">&lt;script src="https://scriptable.dev/bidex@latest.js"
+        data-token="YOUR_TOKEN"
+        async&gt;&lt;/script&gt;</pre>
+        <button class="copy-btn" onclick="copy('code-install-latest', this)">העתק</button>
       </div>
     </section>
 
@@ -164,6 +172,17 @@
 
     <section>
       <h2>Changelog</h2>
+      <div class="changelog-entry">
+        <div class="changelog-date">2026-12-30</div>
+        <div class="changelog-content">
+          <div class="changelog-version">v1.2.0 — צ'אט + מדידה באיחוד</div>
+          <ul class="changelog-list">
+            <li><code style="font-family:monospace;color:var(--code-text)">data-chat="off"</code> — מדידה בלבד, בלי כפתור צ'אט</li>
+            <li>מדידה (analytics) פועלת כברירת מחדל — <code style="font-family:monospace;color:var(--code-text)">data-no-analytics</code> לכיבוי</li>
+            <li>צ'אט ומדידה מאוחדים לקובץ אחד (bidex@1.2.0)</li>
+          </ul>
+        </div>
+      </div>
       <div class="changelog-entry">
         <div class="changelog-date">2026-11-12</div>
         <div class="changelog-content">
@@ -235,7 +254,7 @@ function copy(id, btn) {
 </script>
 <script src="https://scriptable.dev/coordinator@1.1.0.js"></script>
 <script src="https://scriptable.dev/accessibility@1.1.0.js"></script>
-<script src="https://scriptable.dev/bidex@latest.js"
+<script src="https://scriptable.dev/bidex@1.2.0.js"
   data-token="cmt4u1pps0005tt28h7k6fb46"
   async></script>
 </body>

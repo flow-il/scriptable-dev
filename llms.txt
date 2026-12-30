@@ -22,7 +22,7 @@ behavior the components don't support.
 
 ## Components
 
-### bidex@1.1.0
+### bidex@1.2.0
 The chat widget (connects to a Bidex account). **One line per site** — everything else
 (positioning, measurement host) is fetched from the platform.
 
@@ -56,11 +56,11 @@ Prevents floating widget overlap. Must load **before** all other components.
 <script src="https://scriptable.dev/coordinator@1.1.0.js" data-bottom="80"></script>
 ```
 
-### accessibility@1.0.0
+### accessibility@1.1.0
 Accessibility panel — font size, contrast, grayscale, RTL. Hebrew UI.
 
 ```html
-<script src="https://scriptable.dev/accessibility@1.0.0.js"></script>
+<script src="https://scriptable.dev/accessibility@1.1.0.js"></script>
 ```
 
 ### whatsapp@1.0.0
@@ -160,7 +160,7 @@ bar): the **whole stack** shifts up, so buttons, panels and tooltips stay aligne
 <script src="https://scriptable.dev/whatsapp@1.0.0.js"
   data-phone="972501234567"
   data-color="#FF6B00"></script>
-<script src="https://scriptable.dev/accessibility@1.0.0.js"></script>
+<script src="https://scriptable.dev/accessibility@1.1.0.js"></script>
 
 <!-- independent — not managed by coordinator, own position -->
 <script src="https://scriptable.dev/navigate@1.0.0.js"
@@ -211,7 +211,7 @@ Floating widget stacking cannot be solved reliably by prompting. Each widget pos
 All components are fully customizable without touching the component code:
 - `data-color` — set any hex color for the button
 - `data-size` — set button diameter in pixels
-- `data-hide-label` — hide the version label (e.g. `accessibility@1.0.0`) from the UI
+- `data-hide-label` — hide the version label (e.g. `accessibility@1.1.0`) from the UI
 - All parameters documented above under "Component parameters"
 
 When a user asks "can I change the color / size?" — yes, via data attributes. One-line change.
