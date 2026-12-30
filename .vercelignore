@@ -1,0 +1,4 @@
+# Widget .js files are served by api/serve.js (Node function) without
+# Content-Disposition, to avoid ORB blocking on cross-origin loads.
+# Exclude them from static serving so the /(.*\.js) rewrite wins.
+*@*.js
