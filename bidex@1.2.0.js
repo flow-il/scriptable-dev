@@ -1556,11 +1556,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { classify
   async function init() {
     const scriptTag = document.querySelector('script[data-token]');
     const widgetToken = scriptTag?.dataset.token;
-    if (!widgetToken) return;
+    if (!widgetToken) { console.warn('[bidex-widget] init aborted: no data-token'); return; }
 
     // data-page — טוען רק בעמוד המבוקש (היה ב-loader, עבר לקובץ-המלא).
     const page = scriptTag.dataset.page;
-    if (page && window.location.pathname !== page) return;
+    if (page && window.location.pathname !== page) { console.warn('[bidex-widget] init aborted: data-page mismatch'); return; }
 
     const byTokenUrl = `${PLATFORM_URL}/api/sites/by-token/${widgetToken}`;
     const siteRes = await fetch(byTokenUrl);
@@ -1593,11 +1593,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { classify
 
     // עסק מושבת/חסום (isActive=false) ⇒ השירות מושהה: לא בונים ווידג'ט ולא פותחים שיחה.
     // השרת חוסם גם בצד שלו (POST /api/conversations ⇒ 403) — זו רק חסכון של מסך מיותר למבקר.
-    if (business.isActive === false) { debugLog('[bidex-widget] init aborted: business.isActive=false'); return; }
+    if (business.isActive === false) { console.warn('[bidex-widget] init aborted: business.isActive=false'); return; }
 
     // features.chat === false ⇒ האתר הזה בלי צ'אט: לא בונים ווידג'ט ולא מתחברים ל-socket.
     // data-chat="off" ⇒ מדידה בלבד, בלי כפתור/חלון צ'אט.
-    if (features.chat === false || scriptTag.dataset.chat === 'off') { debugLog('[bidex-widget] init aborted: chat off'); return; }
+    if (features.chat === false || scriptTag.dataset.chat === 'off') { console.warn('[bidex-widget] init aborted: chat off'); return; }
 
     // טען את ה-guestToken הספציפי ל-business הזה (לא גלובלי!)
     guestToken = readGuestToken();
