@@ -27,52 +27,19 @@ The chat widget (connects to a Bidex account). **One line per site** — everyth
 (positioning, measurement host) is fetched from the platform.
 
 ```html
-<script src="https://scriptable.dev/bidex@1.1.0.js"
-  data-token="YOUR_SITE_TOKEN"
-  data-platform="https://api.bidex.co.il"
-  data-analytics></script>
-```
-
-| Attribute | Description |
-|-----------|-------------|
-| `data-token` | The site token — identifies which site/business this is |
-| `data-platform` | The chat platform host (defaults to the loader's origin) |
-| `data-analytics` | Also load first-party measurement. The analytics host comes **from the platform**, never from your HTML — switching environments doesn't touch the site. Omit for chat without measurement |
-| `data-analytics-endpoint` | Optional: override the analytics host |
-
-Chat and measurement are **independent**: omit `data-analytics` for chat without measurement;
-for measurement *without* chat use `analytics@1.0.1.js` instead.
-
-⚠️ `bidex@1.0.0.js` ignores `data-analytics` (the loader didn't pass it through) —
-use `1.1.0`.
-
-Load **after** `coordinator@1.1.0.js` so its floating button stacks with the other widgets.
-
-### analytics@1.0.1
-First-party site analytics — no cookies, no third party. The pinned file is a thin loader;
-the real implementation is fetched from your service (so it can be fixed without a version bump).
-
-This is the component for **measurement without the chat widget** (no chat bubble).
-
-```html
-<script src="https://scriptable.dev/analytics@1.0.1.js"
+<script src="https://scriptable.dev/bidex@1.2.0.js"
   data-token="YOUR_SITE_TOKEN"
   data-platform="https://api.bidex.co.il"></script>
 ```
 
 | Attribute | Description |
 |-----------|-------------|
-| `data-token` | The site token (required) |
-| `data-platform` | Resolves the analytics host from the platform — **recommended**: no internal domain in your HTML |
-| `data-endpoint` | Explicit analytics host (alternative to `data-platform`) |
+| `data-token` | The site token — identifies which site/business this is |
+| `data-platform` | The chat platform host (defaults to `https://api.bidex.co.il`) |
+| `data-no-analytics` | Opt out of first-party measurement (measurement is **on by default**) |
+| `data-chat="off"` | Measurement only — no chat bubble |
 
-```html
-<script src="https://scriptable.dev/analytics@1.0.1.js"
-  data-token="YOUR_SITE_TOKEN"
-  data-endpoint="https://YOUR-ANALYTICS-HOST"></script>
-```
-
-Exposes `window.__sAnalytics.track(name, props)` for other components to report events.
+Load **after** `coordinator@1.1.0.js` so its floating button stacks with the other widgets.
 
 ### coordinator@1.1.0
 Prevents floating widget overlap. Must load **before** all other components.

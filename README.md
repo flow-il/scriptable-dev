@@ -5,17 +5,14 @@ Free, versioned web components for Israeli websites. Drop in a single `<script>`
 ## Usage
 
 ```html
-<!-- Chat widget (connects to your Bidex account) + first-party measurement -->
-<script src="https://scriptable.dev/bidex@1.1.0.js" data-token="YOUR_TOKEN" data-analytics></script>
+<!-- Bidex: chat + first-party measurement in one (measurement on by default) -->
+<script src="https://scriptable.dev/bidex@1.2.0.js" data-token="YOUR_TOKEN"></script>
 
+<!-- Bidex: measurement only, no chat bubble -->
+<script src="https://scriptable.dev/bidex@1.2.0.js" data-token="YOUR_TOKEN" data-chat="off"></script>
 
 <!-- Accessibility panel (WCAG 2.1 compliant, Hebrew RTL) -->
-<script src="https://scriptable.dev/accessibility@1.0.0.js"></script>
-
-<!-- Analytics (first-party, no cookies) — reports to your own endpoint -->
-<script src="https://scriptable.dev/analytics@1.0.1.js"
-  data-token="YOUR_SITE_TOKEN"
-  data-endpoint="https://YOUR-ANALYTICS-HOST"></script>
+<script src="https://scriptable.dev/accessibility@1.1.0.js"></script>
 
 <!-- WhatsApp button (coming soon) -->
 <script src="https://scriptable.dev/whatsapp@1.0.0.js" data-phone="972501234567"></script>
@@ -25,14 +22,13 @@ Free, versioned web components for Israeli websites. Drop in a single `<script>`
 
 | Component | Version | Description |
 |-----------|---------|-------------|
-| `accessibility` | `1.0.0` | Accessibility panel — font size, contrast, RTL support |
-| `analytics` | `1.0.1` | First-party site analytics — no cookies, no third party |
-| `chat` | `1.0.1` | Live chat widget — connects to [Bidex](https://flow-il.com) |
+| `accessibility` | `1.1.0` | Accessibility panel — font size, contrast, RTL support |
+| `bidex` | `1.2.0` | Live chat + first-party measurement — connects to [Bidex](https://flow-il.com) |
 | `whatsapp` | coming soon | WhatsApp floating button |
 
 ## Versioning
 
-URLs are **permanently immutable** — a pinned version will never change behavior.
+Pin a version (`@1.2.0`) — it's **permanently immutable** and never changes behavior. Use `@latest` to always get the newest version (opt-in auto-update).
 
 - `1.0.x` — bug fixes only, safe to update
 - `1.x.0` — new features, opt-in
