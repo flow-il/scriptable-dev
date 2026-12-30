@@ -66,8 +66,8 @@
 
 | # | משימה | איפה | זמן | סטטוס |
 |---|---|---|---|---|
-| 3.1 | מחיקת `analytics@1.0.1.js` | scriptable.dev | <שעה | ⬜ |
-| 3.2 | עדכון האתרים שלנו שמשתמשים ב-`analytics@1.0.1.js` → `bidex@1.2.0.js` | האתרים שלנו | חצי יום | ⬜ |
+| 3.1 | מחיקת `analytics@1.0.1.js` | scriptable.dev | <שעה | ✅ |
+| 3.2 | עדכון האתרים שלנו שמשתמשים ב-`analytics@1.0.1.js` → `bidex@1.2.0.js` | האתרים שלנו | חצי יום | ✅ |
 
 **הערה:** בלי redirect — רק אתרים שלנו, נעדכן בעצמנו.
 
@@ -77,10 +77,10 @@
 
 | # | משימה | איפה | זמן | סטטוס |
 |---|---|---|---|---|
-| 4.1 | וידוא שכל התוספים הם קובץ-מלא (accessibility · coordinator · whatsapp · navigate · share כבר כן; bidex אחרי שלב 1) | scriptable.dev | <שעה | ⬜ |
-| 4.2 | הוספת **`name@latest.js`** לכל תוסף — הפניה לגרסה העדכנית | scriptable.dev | חצי יום | ⬜ |
-| 4.3 | עדכון `vercel.json`: מוצמד → `immutable` · `@latest` → cache קצר | scriptable.dev | <שעה | ⬜ |
-| 4.4 | החזרת ה-cache הקבוע ל-`immutable` (הערת ה-AGENTS.md הזמנית) | scriptable.dev | <שעה | ⬜ |
+| 4.1 | וידוא שכל התוספים הם קובץ-מלא (accessibility · coordinator · whatsapp · navigate · share כבר כן; bidex אחרי שלב 1) | scriptable.dev | <שעה | ✅ |
+| 4.2 | הוספת **`name@latest.js`** לכל תוסף — הפניה לגרסה העדכנית | scriptable.dev | חצי יום | ✅ |
+| 4.3 | עדכון `vercel.json`: מוצמד → `immutable` · `@latest` → cache קצר | scriptable.dev | <שעה | ✅ |
+| 4.4 | החזרת ה-cache הקבוע ל-`immutable` (הערת ה-AGENTS.md הזמנית) | scriptable.dev | <שעה | ✅ |
 
 **הערה:** מנגנון ה-`@latest` — פרט מימוש פנימי, לא החלטת מוצר.
 
@@ -90,10 +90,10 @@
 
 | # | משימה | איפה | זמן | סטטוס |
 |---|---|---|---|---|
-| 5.1 | `README.md` — מיתוג מחדש: Bidex = צ'אט + מדידה; הסרת אנליטיקס עצמאי; מודל גרסאות + דגלים | scriptable.dev | חצי יום | ⬜ |
-| 5.2 | `llms.txt` — אותם עדכונים | scriptable.dev | עם 5.1 | ⬜ |
+| 5.1 | `README.md` — מיתוג מחדש: Bidex = צ'אט + מדידה; הסרת אנליטיקס עצמאי; מודל גרסאות + דגלים | scriptable.dev | חצי יום | ✅ |
+| 5.2 | `llms.txt` — אותם עדכונים | scriptable.dev | עם 5.1 | ✅ |
 | 5.3 | דפי הרכיבים (`bidex/index.html` וכו') — עדכון | scriptable.dev | חצי יום | ⬜ |
-| 5.4 | תיעוד: `data-chat="off"` · `data-no-analytics` · `@latest` | האתר | עם 5.1 | ⬜ |
+| 5.4 | תיעוד: `data-chat="off"` · `data-no-analytics` · `@latest` | האתר | עם 5.1 | ✅ |
 
 ---
 

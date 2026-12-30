@@ -6,5 +6,6 @@
 ## מה זה
 אתר Vercel שמארח ווידג'טים (`accessibility` · `analytics` · `bidex` · `coordinator` · `navigate` · `share` · `whatsapp`). נפרס ל-scriptable.dev.
 
-## ⚠️ cache — זמני (להחזיר ביום העלייה)
-`vercel.json` שונה ל-`public, max-age=0, must-revalidate` (לפני עלייה לאוויר). **ביום העלייה להחזיר ל-`public, max-age=31536000, immutable`.**
+## cache
+- מוצמד (`@X.Y.Z.js`) → `public, max-age=31536000, immutable`.
+- `@latest.js` → `public, max-age=0, must-revalidate`.
