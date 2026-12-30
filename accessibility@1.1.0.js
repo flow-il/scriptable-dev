@@ -11,6 +11,7 @@
   const color         = (script && script.getAttribute('data-color')) || '#1a1a1a';
   const size          = localSize || (window.YBCoordinator && window.YBCoordinator.globalSize) || 56;
   const shrinkWidth   = parseInt(script && script.getAttribute('data-shrink')) || 24;
+  const dataBottom    = parseInt(script && script.getAttribute('data-bottom'));
 
   const STORAGE_KEY  = 'a11y';
   const COLLAPSE_KEY = 'a11y-collapsed';
@@ -35,7 +36,7 @@
         onShow: () => { const b = document.getElementById('a11y-btn'); if (b) b.style.display = ''; },
         onHide: () => { const b = document.getElementById('a11y-btn'); if (b) b.style.display = 'none'; },
       })
-    : { bottom: 80, zIndex: 99998, style: {} };
+    : { bottom: Number.isFinite(dataBottom) ? dataBottom : 80, zIndex: 99998, style: {} };
   const coordStyle = pos.style || {};
 
   function applyState() {
