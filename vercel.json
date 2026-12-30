@@ -1,10 +1,18 @@
 {
   "headers": [
     {
-      "source": "/(.*)\\.js",
+      "source": "/(.*)@latest\\.js",
       "headers": [
         { "key": "Access-Control-Allow-Origin", "value": "*" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.js",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     },
@@ -18,5 +26,13 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
+  ],
+  "rewrites": [
+    { "source": "/accessibility@latest.js", "destination": "/accessibility@1.1.0.js" },
+    { "source": "/bidex@latest.js", "destination": "/bidex@1.2.0.js" },
+    { "source": "/coordinator@latest.js", "destination": "/coordinator@1.1.0.js" },
+    { "source": "/navigate@latest.js", "destination": "/navigate@1.0.0.js" },
+    { "source": "/share@latest.js", "destination": "/share@1.0.0.js" },
+    { "source": "/whatsapp@latest.js", "destination": "/whatsapp@1.0.0.js" }
   ]
 }
